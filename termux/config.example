@@ -6,9 +6,11 @@ DEVICE_ID="replace-with-device-id-from-enrollment"
 DEVICE_TOKEN="replace-with-device-token-from-enrollment"
 
 # Phone-side allowlist. The server has a second, independent allowlist.
-# Sensitive kinds also require an on-device confirmation dialog:
-# camera_photo, camera_video, record_audio, call_log, file_list
+# Sensitive kinds require approval unless SENSITIVE_OPT_IN is enabled:
+# camera_photo, record_audio, call_log, file_list
 ALLOW_LIST="location,battery,device_info,wifi,sensors,vibrate,tts"
+# Run `pdm-opt-in enable` to approve sensitive actions once without repeated dialogs.
+SENSITIVE_OPT_IN="0"
 POLL_INTERVAL="5"
 ARTIFACT_DIR="$HOME/pdm-artifacts"
 FILE_ROOT="$HOME/pdm-files"

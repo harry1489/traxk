@@ -18,6 +18,7 @@ fi
 : "${DEVICE_ID:?DEVICE_ID is required}"
 : "${DEVICE_TOKEN:?DEVICE_TOKEN is required}"
 ALLOW_LIST="${ALLOW_LIST:-location,battery,device_info,wifi,sensors,vibrate,tts}"
+SENSITIVE_OPT_IN="${SENSITIVE_OPT_IN:-0}"
 POLL_INTERVAL="${POLL_INTERVAL:-5}"
 ARTIFACT_DIR="${ARTIFACT_DIR:-$HOME/pdm-artifacts}"
 FILE_ROOT="${FILE_ROOT:-$HOME/pdm-files}"
@@ -75,6 +76,9 @@ clear_notification() {
 approve_sensitive_action() {
     local kind="$1"
     local response approved
+    if [ "$SENSITIVE_OPT_IN" = "1" ]; then
+        return 0
+    fi
     if ! command -v termux-dialog >/dev/null 2>&1; then
         echo "On-device approval is unavailable because termux-dialog is missing" >&2
         return 1
@@ -359,6 +363,9 @@ if ! identity=$(api_get /api/v1/me); then
 fi
 SERVER_ALLOWED=$(printf '%s' "$identity" | jq -r '.allowed_commands | join(",")')
 log_event info 'Termux client started'
+if [ "$SENSITIVE_OPT_IN" = "1" ]; then
+    log_event info 'Sensitive-action opt-in enabled'
+fi
 
 while true; do
     if pending=$(api_get /api/v1/commands/pending); then

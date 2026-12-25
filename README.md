@@ -64,8 +64,8 @@ Phone-to-server file transfer is implemented by uploading a captured photo or re
 - Enrollment requires a separate `ENROLLMENT_KEY`; the device token is returned only once.
 - Administration requires a separate `ADMIN_TOKEN`.
 - The server and phone each have independent command allowlists. Sensitive kinds are excluded by default.
-- Camera, microphone, call-log, and file-list actions require a visible `termux-dialog` confirmation every time.
-- Active sensitive actions show an ongoing Android notification.
+- Camera, microphone, call-log, and file-list actions require a visible `termux-dialog` confirmation by default. A one-time explicit `pdm-opt-in enable` can skip repeated dialogs; `pdm-opt-in disable` restores per-action approval.
+- Active sensitive actions show an ongoing Android notification, including when the one-time opt-in is enabled.
 - Commands are limited to a fixed enum. The API never executes a shell command supplied by a client.
 - File names and relative paths are validated; artifacts are stored under random names.
 - Uploads are limited to 100 MiB and artifact downloads require the admin token.
@@ -131,7 +131,7 @@ pdm-service status
 pdm-service logs
 ```
 
-Grant Android permissions only when Termux:API displays the system prompt. For camera, microphone, call-log, or file-list commands, approve the additional in-app confirmation dialog.
+Grant Android permissions only when Termux:API displays the system prompt. For camera, microphone, call-log, or file-list commands, approve the additional in-app confirmation dialog. To approve once and skip repeated dialogs, run `pdm-opt-in enable` and confirm; use `pdm-opt-in disable` to restore per-action approval. Active notifications remain visible either way.
 
 ## Administrator examples
 
