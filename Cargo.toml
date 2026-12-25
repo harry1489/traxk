@@ -1,0 +1,25 @@
+[package]
+name = "personal-device-manager"
+version = "0.1.0"
+edition = "2021"
+description = "Consent-based personal Android-to-Proxmox device management API"
+license = "MIT"
+
+[dependencies]
+anyhow = "1.0.105"
+axum = "0.8.9"
+chrono = { version = "0.4.45", features = ["serde"] }
+hex = "0.4.3"
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.3"
+tokio = { version = "1.54.1", features = ["full"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+uuid = { version = "1.29.0", features = ["v4"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

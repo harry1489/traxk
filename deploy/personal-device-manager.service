@@ -1,0 +1,24 @@
+[Unit]
+Description=Consent-based personal device management API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pdm
+Group=pdm
+WorkingDirectory=/opt/personal-device-manager
+EnvironmentFile=/etc/personal-device-manager/env
+ExecStart=/opt/personal-device-manager/personal-device-manager
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/personal-device-manager
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

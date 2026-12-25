@@ -1,0 +1,14 @@
+# Copy to ~/.config/personal-device-manager/config and fill in the enrollment values.
+# Keep this file mode 600; it contains a bearer credential.
+SERVER_URL="http://192.168.10.148:8080"
+# After configuring HTTPS/reverse proxy, use: https://gps.notahomelab.com
+DEVICE_ID="replace-with-device-id-from-enrollment"
+DEVICE_TOKEN="replace-with-device-token-from-enrollment"
+
+# Phone-side allowlist. The server has a second, independent allowlist.
+# Sensitive kinds also require an on-device confirmation dialog:
+# camera_photo, camera_video, record_audio, call_log, file_list
+ALLOW_LIST="location,battery,device_info,wifi,sensors,vibrate,tts"
+POLL_INTERVAL="5"
+ARTIFACT_DIR="$HOME/pdm-artifacts"
+FILE_ROOT="$HOME/pdm-files"
