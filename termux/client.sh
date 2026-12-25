@@ -79,7 +79,8 @@ approve_sensitive_action() {
         echo "On-device approval is unavailable because termux-dialog is missing" >&2
         return 1
     fi
-    response=$(termux-dialog confirm "Allow '$kind' on this phone?" \
+    # Current termux-dialog requires the hint via -i; positional text is rejected.
+    response=$(termux-dialog confirm -i "Allow '$kind' on this phone?" \
         -t "Device Manager approval") || return 1
     code=$(printf '%s' "$response" | jq -r '.code // -2' 2>/dev/null)
     # Termux:API uses -1 for the positive confirmation button and -2 for cancel/dismiss.
