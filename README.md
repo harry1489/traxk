@@ -52,7 +52,7 @@ SQLite + artifact storage on the LXC
 | `tts` | `termux-tts-speak` | Phone allowlist | Speaks the supplied text; output can also be piped into TTS. |
 | `camera_photo` | `termux-camera-photo` | Confirmation dialog + Android camera permission | JPEG is uploaded to the authenticated artifact endpoint. |
 | `camera_video` | Not available in current Termux:API | — | Returns an unsupported error; no permission bypass is used. |
-| `record_audio` | `termux-microphone-record` | Confirmation dialog + Android microphone permission | Default 10 seconds; maximum 300 seconds. |
+| `record_audio` | `termux-microphone-record` | Confirmation dialog + Android microphone permission | Default 10 seconds; maximum 300 seconds; waits for completion before upload. |
 | `call_log` | `termux-call-log` | Confirmation dialog + Android call-log permission | Android/OEM policy may deny or restrict access. |
 | `file_list` | `find` inside `FILE_ROOT` | Confirmation dialog | Cannot traverse outside the dedicated file root. |
 

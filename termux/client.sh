@@ -236,7 +236,33 @@ dispatch_command() {
             seconds=$(payload_string "$payload" seconds)
             seconds=${seconds:-10}
             file="$ARTIFACT_DIR/audio-$(date +%Y%m%d-%H%M%S).m4a"
+            info recording elapsed
             termux-microphone-record -f "$file" -l "$seconds" -e aac || return 1
+            # termux-microphone-record starts asynchronously; wait for the limit to finish.
+            sleep 1
+            info=$(termux-microphone-record -i 2>/dev/null || true)
+            recording=$(printf '%s' "$info" | jq -r '.isRecording // false' 2>/dev/null)
+            if [ "$recording" != "true" ]; then
+                echo "Recorder did not report an active recording: $info" >&2
+                return 1
+            fi
+            elapsed=1
+            while [ "$recording" = "true" ] && [ "$elapsed" -lt "$((seconds + 15))" ]; do
+                sleep 1
+                elapsed=$((elapsed + 1))
+                info=$(termux-microphone-record -i 2>/dev/null || true)
+                recording=$(printf '%s' "$info" | jq -r '.isRecording // false' 2>/dev/null)
+            done
+            if [ "$recording" = "true" ]; then
+                termux-microphone-record -q >/dev/null 2>&1 || true
+                echo 'Recording did not stop within the expected time' >&2
+                return 1
+            fi
+            sleep 1
+            if [ ! -s "$file" ]; then
+                echo 'Recording produced an empty file' >&2
+                return 1
+            fi
             upload_artifact "$file" "$command_id" 'audio/mp4' || return 1
             ;;
         call_log)
