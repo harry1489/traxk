@@ -236,8 +236,8 @@ dispatch_command() {
             seconds=$(payload_string "$payload" seconds)
             seconds=${seconds:-10}
             file="$ARTIFACT_DIR/audio-$(date +%Y%m%d-%H%M%S).m4a"
-            info recording elapsed
-            termux-microphone-record -f "$file" -l "$seconds" -e aac || return 1
+            local info recording elapsed
+            termux-microphone-record -f "$file" -l "$seconds" -e aac >/dev/null || return 1
             # termux-microphone-record starts asynchronously; wait for the limit to finish.
             sleep 1
             info=$(termux-microphone-record -i 2>/dev/null || true)
