@@ -133,6 +133,12 @@ pdm-service logs
 
 Grant Android permissions only when Termux:API displays the system prompt. For camera, microphone, call-log, or file-list commands, approve the additional in-app confirmation dialog. To approve once and skip repeated dialogs, run `pdm-opt-in enable` and confirm; use `pdm-opt-in disable` to restore per-action approval. Active notifications remain visible either way.
 
+### Boot startup and persistence
+
+Install the matching **Termux:Boot** add-on. The installer creates `~/.termux/boot/pdm-device-manager`, which starts `pdm-service` after Android boots. `pdm-service` now uses `pdm-supervisor` to restart the client if it exits.
+
+For continuous background polling, also set **Android Settings → Apps → Termux → Battery → Unrestricted** (or allow background/unrestricted battery usage). Android can still kill apps despite these settings, so “never close” cannot be guaranteed. Without the one-time sensitive-action opt-in, run `pdm-client` in the foreground when approval dialogs are required; with the opt-in enabled, the supervised background client can run continuously.
+
 ## Administrator examples
 
 List devices:

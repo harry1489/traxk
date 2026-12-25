@@ -5,6 +5,7 @@ set -u
 PIDFILE="$HOME/.local/var/run/pdm-client.pid"
 LOGFILE="$HOME/pdm-client.log"
 CLIENT="${PDM_CLIENT:-$PREFIX/bin/pdm-client}"
+SUPERVISOR="${PDM_SUPERVISOR:-$PREFIX/bin/pdm-supervisor}"
 mkdir -p "$(dirname "$PIDFILE")"
 
 is_running() {
@@ -17,9 +18,13 @@ case "${1:-}" in
             echo "pdm-client already running (PID $(cat "$PIDFILE"))"
             exit 0
         fi
-        nohup "$CLIENT" >>"$LOGFILE" 2>&1 &
+        if [ -x "$SUPERVISOR" ]; then
+            nohup "$SUPERVISOR" >>"$LOGFILE" 2>&1 &
+        else
+            nohup "$CLIENT" >>"$LOGFILE" 2>&1 &
+        fi
         echo $! >"$PIDFILE"
-        echo "Started pdm-client (PID $(cat "$PIDFILE")); log: $LOGFILE"
+        echo "Started pdm-client supervisor (PID $(cat "$PIDFILE")); log: $LOGFILE"
         ;;
     stop)
         if is_running; then
@@ -36,7 +41,7 @@ case "${1:-}" in
         ;;
     status)
         if is_running; then
-            echo "pdm-client running (PID $(cat "$PIDFILE"))"
+            echo "pdm-client supervisor running (PID $(cat "$PIDFILE"))"
         else
             echo "pdm-client not running"
             exit 1
