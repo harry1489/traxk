@@ -48,7 +48,7 @@ SQLite + artifact storage on the LXC
 | `device_info` | `termux-telephony-deviceinfo`, `getprop` | Phone allowlist | Available fields depend on Android and Termux:API. |
 | `wifi` | `termux-wifi-connectioninfo`, `termux-wifi-scaninfo` | Phone allowlist | Scan info is the last scan, not a new scan. |
 | `sensors` | `termux-sensor` | Phone allowlist | Hardware support varies. |
-| `vibrate` | `termux-vibrate` | Phone allowlist | Optional pattern or duration. |
+| `vibrate` | `termux-vibrate` | Phone allowlist | Optional duration in milliseconds; patterns are unsupported. |
 | `tts` | `termux-tts-speak` | Phone allowlist | Speaks the supplied text; output can also be piped into TTS. |
 | `camera_photo` | `termux-camera-photo` | Confirmation dialog + Android camera permission | JPEG is uploaded to the authenticated artifact endpoint. |
 | `camera_video` | Not available in current Termux:API | — | Returns an unsupported error; no permission bypass is used. |

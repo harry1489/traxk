@@ -199,13 +199,11 @@ dispatch_command() {
             pattern=$(payload_string "$payload" pattern)
             milliseconds=$(payload_string "$payload" milliseconds)
             if [ -n "$pattern" ]; then
-                pattern=$(printf '%s' "$pattern" | jq -r 'join(",")' 2>/dev/null)
-                termux-vibrate -p "$pattern"
-            elif [ -n "$milliseconds" ]; then
-                termux-vibrate -m "$milliseconds"
-            else
-                termux-vibrate
+                echo 'vibrate patterns are unsupported; use milliseconds instead' >&2
+                return 1
             fi
+            milliseconds=${milliseconds:-1000}
+            termux-vibrate -d "$milliseconds"
             ;;
         tts)
             require_termux_api termux-tts-speak || return 1
