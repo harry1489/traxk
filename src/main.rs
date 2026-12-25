@@ -395,7 +395,10 @@ fn validate_payload(kind: &str, payload: &Value) -> std::result::Result<(), Stri
                 let path = path
                     .as_str()
                     .ok_or_else(|| "file_list path must be a string".to_string())?;
-                validate_relative_path(path)?;
+                // An empty path selects FILE_ROOT itself; non-empty paths must stay inside it.
+                if !path.is_empty() {
+                    validate_relative_path(path)?;
+                }
             }
         }
         "location" => {
@@ -1222,6 +1225,8 @@ mod tests {
         assert!(validate_relative_path("/sdcard/secret").is_err());
         assert!(sanitize_file_name("../secret").is_err());
         assert!(sanitize_file_name("photo.jpg").is_ok());
+        assert!(validate_payload("file_list", &json!({"path": ""})).is_ok());
+        assert!(validate_payload("file_list", &json!({"path": "../secret"})).is_err());
     }
 
     #[test]
