@@ -74,17 +74,22 @@ clear_notification() {
 
 approve_sensitive_action() {
     local kind="$1"
-    local response code
+    local response approved
     if ! command -v termux-dialog >/dev/null 2>&1; then
         echo "On-device approval is unavailable because termux-dialog is missing" >&2
         return 1
     fi
     # Current termux-dialog requires the hint via -i; positional text is rejected.
     response=$(termux-dialog confirm -i "Allow '$kind' on this phone?" \
-        -t "Device Manager approval") || return 1
-    code=$(printf '%s' "$response" | jq -r '.code // -2' 2>/dev/null)
-    # Termux:API uses -1 for the positive confirmation button and -2 for cancel/dismiss.
-    [ "$code" = "-1" ]
+        -t "Device Manager approval" 2>&1) || {
+        echo "Approval dialog failed: $response" >&2
+        return 1
+    }
+    printf 'Approval response: %s\n' "$response" >&2
+    # Accept either the Android positive result code or Termux:API's explicit yes text.
+    approved=$(printf '%s' "$response" | jq -r \
+        'if (.code == -1) or (.text == "yes") then "yes" else "no" end' 2>/dev/null)
+    [ "$approved" = "yes" ]
 }
 
 post_result() {
